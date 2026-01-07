@@ -27,12 +27,12 @@ fun Application.configureRouting() {
             call.respond(ApiResponse("Server running"))
         }
 
-        // ✅ GET all users
+
         get("/users") {
             call.respond(users)
         }
 
-        // ✅ POST create user
+
         post("/users") {
 
             val request = call.receive<User>()
@@ -48,7 +48,7 @@ fun Application.configureRouting() {
             call.respond(HttpStatusCode.Created, newUser)
         }
 
-        // ✅ PUT update user
+
         put("/users/{id}") {
 
             val id = call.parameters["id"]?.toIntOrNull()
@@ -77,7 +77,7 @@ fun Application.configureRouting() {
             call.respond(HttpStatusCode.OK, user)
         }
 
-        // ✅ DELETE user (query param)
+
         delete("/users") {
 
             val id = call.request.queryParameters["id"]?.toIntOrNull()
